@@ -3,26 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Game Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        .game-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .game-link {
+            display: block;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: #007bff;
+            background-color: #e7f1ff;
+            border: 1px solid #b6d4fe;
+            border-radius: 8px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .game-link:hover {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
-        <h1>Tic Tac Toe</h1>
-        <div id="status">Player X's Turn</div>
-        <div class="board" id="board">
-            <div class="cell" data-index="0"></div>
-            <div class="cell" data-index="1"></div>
-            <div class="cell" data-index="2"></div>
-            <div class="cell" data-index="3"></div>
-            <div class="cell" data-index="4"></div>
-            <div class="cell" data-index="5"></div>
-            <div class="cell" data-index="6"></div>
-            <div class="cell" data-index="7"></div>
-            <div class="cell" data-index="8"></div>
+        <h1>My Games</h1>
+        <div class="game-list">
+            <a href="tictactoe/index.html" class="game-link">Tic Tac Toe</a>
         </div>
-        <button id="reset">Reset Game</button>
     </div>
-    <script src="script.js"></script>
 </body>
 </html>
