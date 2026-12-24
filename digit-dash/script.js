@@ -1,4 +1,4 @@
-const loginScreen = document.getElementById('login-screen');
+const loginScreen = document.getElementById('login-screen'); // Updated
 const diceScreen = document.getElementById('dice-screen');
 const gameScreen = document.getElementById('game-screen');
 
