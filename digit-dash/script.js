@@ -85,7 +85,7 @@ rollBtn.onclick = () => {
 
     if (players.every(p => p.roll !== null)) {
         setTimeout(startGame, 1500);
-    } else, {
+    } else {
         updateDiceTurnMsg();
     }
 };
