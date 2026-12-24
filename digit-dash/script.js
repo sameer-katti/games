@@ -122,12 +122,26 @@ function startGame() {
 }
 
 function updateTurn() {
-    const player = turnOrder[currentPlayerIndex];
-    currentTurn.textContent = `Turn: ${player.name}`;
-    renderAllCollections();
+    if (!turnOrder || turnOrder.length === 0) {
+        console.error("turnOrder is not initialized");
+        return;
+    }
+    
+    try {
+        const player = turnOrder[currentPlayerIndex];
+        if (!player) {
+            console.error("Player at index " + currentPlayerIndex + " not found");
+            return;
+        }
+        currentTurn.textContent = `Turn: ${player.name}`;
+        renderAllCollections();
+    } catch (e) {
+        console.error("Error in updateTurn:", e);
+    }
 }
 
 drawBtn.onclick = () => {
+    if (!turnOrder || turnOrder.length === 0) return;
     const player = turnOrder[currentPlayerIndex];
     
     const randomVal = CARD_VALUES[Math.floor(Math.random() * CARD_VALUES.length)];
@@ -162,10 +176,15 @@ drawBtn.onclick = () => {
 
     drawBtn.disabled = true;
     setTimeout(() => {
-        currentPlayerIndex = (currentPlayerIndex + 1) % turnOrder.length;
-        updateTurn();
-        statusMsg.textContent = "Pass the device to the next player!";
-        statusMsg.style.color = "#aaa";
-        drawBtn.disabled = false;
+        try {
+            currentPlayerIndex = (currentPlayerIndex + 1) % turnOrder.length;
+            updateTurn();
+            statusMsg.textContent = "Pass the device to the next player!";
+            statusMsg.style.color = "#aaa";
+        } catch (e) {
+            console.error("Error passing turn:", e);
+        } finally {
+            drawBtn.disabled = false;
+        }
     }, 2000);
 };
