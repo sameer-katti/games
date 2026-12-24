@@ -1,3 +1,4 @@
+console.log('Sctipt.js loaded successfully!');\nalert('Game Loaded! If you see this, the script is working.');\n
 const loginScreen = document.getElementById('login-screen');
 const diceScreen = document.getElementById('dice-screen');
 const gameScreen = document.getElementById('game-screen');
