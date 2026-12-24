@@ -17,19 +17,39 @@ const statusMsg = document.getElementById('status-msg');
 const winnerAnnouncement = document.getElementById('winner-announcement');
 const winnerNameText = document.getElementById('winner-name');
 
+const CARD_VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const CARD_SUITS = ['♣', '♥', '♠', '♦'];
+const SUIT_NAMES = { '♣': 'Clubs', '♥': 'Hearts', '♠': 'Spades', '♦': 'Diamonds' };
+const VALUE_MAP = { 'A': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10, 'J': 11, 'Q': 12, 'K': 13 };
+
 let players = [];
+
 let turnOrder = [];
 let currentPlayerIndex = 0;
 let gameState = 'LOBBY';
 
-function renderCollection(cards) {
-    collectionGrid.innerHTML = '';
-    for (let i = 1; i <= 9; i++) {
-        const slot = document.createElement('div');
-        slot.className = 'card-slot' + (cards.includes(i) ? ' collected' : '');
-        slot.textContent = i;
-        collectionGrid.appendChild(slot);
-    }
+function renderAllCollections() {
+    allPlayersCollections.innerHTML = '';
+    turnOrder.forEach(player => {
+        const playerDiv = document.createElement('div');
+        playerDiv.className = 'player-collection-container';
+        
+        const label = document.createElement('h3');
+        label.textContent = player.name;
+        playerDiv.appendChild(label);
+
+        const grid = document.createElement('div');
+        grid.className = 'collection-grid';
+        
+        for (let i = 1; i <= 10; i++) {
+            const slot = document.createElement('div');
+            slot.className = 'card-slot' + (player.cards.includes(i) ? ' collected' : '');
+            slot.textContent = i === 1 ? 'A' : i;
+            grid.appendChild(slot);
+        }
+        playerDiv.appendChild(grid);
+        allPlayersCollections.appendChild(playerDiv);
+    });
 }
 
 addPlayerBtn.onclick = () => {
@@ -104,35 +124,41 @@ function startGame() {
 function updateTurn() {
     const player = turnOrder[currentPlayerIndex];
     currentTurn.textContent = `Turn: ${player.name}`;
-    renderCollection(player.cards);
+    renderAllCollections();
 }
 
 drawBtn.onclick = () => {
     const player = turnOrder[currentPlayerIndex];
-    const card = Math.floor(Math.random() * 13) + 1;
     
-    let collected = false;
-    if (card >= 1 && card <= 9 && !player.cards.includes(card)) {
-        player.cards.push(card);
+    const randomVal = CARD_VALUES[Math.floor(Math.random() * CARD_VALUES.length)];
+    
+    const randomSuit = CARD_SUITS[Math.floor(Math.random() * CARD_SUITS.length)];
+    const valueNum = VALUE_MAP[randomVal];
+    const suitName = SUIT_NAMES[randomSuit];
+    const cardDisplay = `${randomVal} of ${suitName} ${randomSuit}`;
+    
+    const isCollectable = (valueNum >= 1 && valueNum <= 10);
+    const isNew = !player.cards.includes(valueNum);
+
+    if (isCollectable && isNew) {
+        player.cards.push(valueNum);
         player.cards.sort((a, b) => a - b);
-        collected = true;
-    }
-
-    if (player.cards.length === 9) {
-        player.hasWon = true;
-    }
-
-    if (collected) {
-        statusMsg.textContent = `Succeeded! You collected card ${card}!`;
+        
+        statusMsg.textContent = `Succeeded! You collected ${cardDisplay}! Keep your turn!`;
         statusMsg.style.color = "#2ecc71";
+        
+        if (player.cards.length === 10) {
+            player.hasWon = true;
+            winnerAnnouncement.classList.remove('hidden');
+            winnerNameText.textContent = `${player.name} has won the game!`;
+            drawBtn.disabled = true;
+        }
+        
+        renderAllCollections();
+        return; 
     } else {
-        statusMsg.textContent = `Drew ${card}. Turn ends.`;
+        statusMsg.textContent = `Drew ${cardDisplay}. Turn ends.`;
         statusMsg.style.color = "white";
-    }
-
-    if (player.hasWon) {
-        winnerAnnouncement.classList.remove('hidden');
-        winnerNameText.textContent = `${player.name} has won the game!`;
     }
 
     drawBtn.disabled = true;
