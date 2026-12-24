@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digit Dash</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <h1>🔢 Digit Dash</h1>
+            <p>Collect cards 1-9 to win!</p>
+            <div class="input-group">
+                <input type="text" id="name-input" placeholder="Enter your name...">
+                <button id="join-btn">Join Game</button>
+            </div>
+        </div>
+
+        <!-- Lobby Screen -->
+        <div id="lobby-screen" class="screen hidden">
+            <h2>Game Lobby</h2>
+            <div id="player-list"></div>
+            <button id="start-btn">Ready to Roll!</button>
+        </div>
+
+        <!-- Dice Phase Screen -->
+        <div id="dice-screen" class="screen hidden">
+            <h2>🎲 Dice Roll Phase</h2>
+            <p>Roll the dice to determine turn order!</p>
+            <div id="dice-results"></div>
+            <button id="roll-btn">Roll Dice!</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div id="turn-indicator">
+                <h2 id="current-turn">Waiting...</h2>
+            </div>
+
+            <div id="collection-grid">
+                <!-- Slots 1-9 will be generated here -->
+            </div>
+
+            <div id="action-area">
+                <button id="draw-btn" disabled>DRAW CARD</button>
+                <p id="status-msg"></p>
+            </div>
+
+            <div id="winner-announcement" class="hidden">
+                <h1 class="win-text">🏆 WINNER!</h1>
+                <p id="winner-name"></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
