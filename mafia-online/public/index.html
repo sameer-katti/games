@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mafia Online</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <h1>🏙️ Mafia Online</h1>
+        
+        <!-- Login Screen -->
+        <div id="login-screen">
+            <p>Enter your name to join the city</p>
+            <input type="text" id="name-input" placeholder="Your Name...">
+            <button type="button" id="join-btn">Join Game</button>
+        </div>
+
+        <!-- Lobby Screen -->
+        <div id="lobby-screen" class="hidden">
+            <h2>Lobby</h2>
+            <p>Waiting for players to join...</p>
+            <div id="player-list"></div>
+            <button type="button" id="start-btn">Start Game</button>
+            <p id="player-count-msg"></p>
+        </div>
+
+        <!-- Role Reveal Screen -->
+        <div id="role-screen" class="hidden">
+            <div id="role-display">
+                <p>Your role is:</p>
+                <h2 id="role-text">...</h2>
+                <p id="role-desc"></p>
+            </div>
+            <button type="button" id="acknowledge-btn">I've memorized it</button>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="game-screen" class="hidden">
+            <div id="phase-indicator">
+                <h2 id="phase-title">Day Phase</h2>
+                <p id="phase-desc">Discuss and vote to eliminate a suspect!</p>
+            </div>
+            <div class="player-list-container">
+                <h3>Citizens of the City</h3>
+                <div id="game-player-list"></div>
+            </div>
+            <div class="game-controls">
+                <p>Discuss with your fellow players in real life or via chat!</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

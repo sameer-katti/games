@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Buzzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <h1>🚨 Quick Buzzer</h1>
+            <p>Enter your name to join the competition</p>
+            <div class="input-group">
+                <input type="text" id="name-input" placeholder="Your Name...">
+                <button id="join-btn">Join Game</button>
+            </div>
+        </div>
+
+        <!-- Main Screen -->
+        <div id="main-screen" class="screen hidden">
+            <div id="header">
+                <h2 id="display-name">...</h2>
+                <div id="role-badge" class="badge">Player</div>
+            </div>
+
+            <!-- Player View -->
+            <div id="player-view" class="hidden">
+                <div id="buzzer-container">
+                    <button id="buzz-btn">BUZZ!</button>
+                </div>
+                <div id="status-msg">Waiting for host...</div>
+            </div>
+
+            <!-- Admin View -->
+            <div id="admin-view" class="hidden">
+                <div class="admin-panel">
+                    <h3>Host Control</h3>
+                    <div id="winner-display" class="winner-box">
+                        <span class="label">Winner:</span>
+                        <span id="winner-name">None</span>
+                    </div>
+                    <button id="reset-btn">Reset Buzzer</button>
+                </div>
+            </div>
+
+            <div id="player-list-container">
+                <h4>Players</h4>
+                <div id="player-list"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

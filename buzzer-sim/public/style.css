@@ -1,0 +1,169 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#app {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+.screen {
+    background: #1e1e1e;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+}
+
+.hidden { display: none !important; }
+
+/* Login */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#name-input {
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background: #333;
+    color: white;
+}
+
+#join-btn {
+    padding: 15px;
+    font-size: 1.2rem;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Header */
+#header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.badge {
+    background: #444;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Buzzer */
+#buzzer-container {
+    margin: 40px 0;
+}
+
+#buzz-btn {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff4b2b 0%, #ff416c 100%);
+    border: 10px solid #a93226;
+    color: white;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 15px 0 #8b0000, 0 20px 30px rgba(0,0,0,0.5);
+    transition: all 0.1s;
+}
+
+#buzz-btn:active {
+    transform: translateY(10px);
+    box-shadow: 0 5px 0 #8b0000, 0 10px 20px rgba(0,0,0,0.5);
+}
+
+#buzz-btn:disabled {
+    background: #555;
+    border-color: #333;
+    color: #888;
+    box-shadow: 0 5px 0 #222;
+    cursor: not-allowed;
+}
+
+#status-msg {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    color: #aaa;
+}
+
+/* Admin Panel */
+.admin-panel {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 1px solid #444;
+}
+
+.winner-box {
+    font-size: 1.5rem;
+    margin: 20px 0;
+    padding: 15px;
+    background: #111;
+    border-radius: 10px;
+}
+
+.label { color: #888; font-size: 1rem; }
+#winner-name { color: #f1c40f; font-weight: bold; margin-left: 10px; }
+
+#reset-btn {
+    padding: 10px 20px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Player List */
+#player-list-container {
+    margin-top: 30px;
+    text-align: left;
+}
+
+#player-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.player-item {
+    background: #333;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes flash {
+    0% { background: #1e1e1e; }
+    50% { background: #4a3f00; }
+    100% { background: #1e1e1e; }
+}
+.winner-flash {
+    animation: flash 0.5s infinite;
+}

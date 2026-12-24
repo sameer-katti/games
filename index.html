@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Game Hub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+            text-align: center;
+        }
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .game-card h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+        .game-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        .play-btn {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .holiday-decor {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <h1>❄️ Holiday Game Hub ❄️</h1>
+    <div class="game-grid">
+        <a href="wordle/index.html" class="game-card">
+            <h2>Wordle</h2>
+            <p>Can you guess the secret word in 6 tries?</p>
+            <span class="play-btn">Play Now</span>
+        </a>
+        <a href="imposter/index.html" class="game-card">
+            <h2>Imposter</h2>
+            <p>Who is the spy among us? (Local Multiplayer)</p>
+            <span class="play-btn">Play Now</span>
+        </a>
+        <a href="mafia/index.html" class="game-card">
+            <h2>Mafia</h2>
+            <p>A game of deception and betrayal. Who is the killer?</p>
+            <span class="play-btn">Play Now</span>
+        </a>
+        <a href="2048/index.html" class="game-card">
+            <h2>2048</h2>
+            <p>Slide the tiles to reach the 2048 tile!</p>
+            <span class="play-btn">Play Now</span>
+        </a>
+        <a href="minesweeper/index.html" class="game-card">
+            <h2>Minesweeper</h2>
+            <p>Clear the field without hitting a mine.</p>
+            <span class="play-btn">Play Now</span>
+        </a>
+        <a href="snake/index.html" class="game-card">
+            <h2>Snake</h2>
+            <p>Eat the food and grow as long as possible!</p>
+            <span class="play-btn">Play Now</span>
+        </a>
+        <a href="memory/index.html" class="game-card">
+            <h2>Memory Match</h2>
+            <p>Find all the matching pairs of cards.</p>
+            <span class="play-btn">Play Now</span>
+        </a>
+    </div>
+
+    <script>
+        function createSnowflake() {
+            const flake = document.createElement('div');
+            flake.innerHTML = '❄️';
+            flake.className = 'holiday-decor';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.top = '-20px';
+            flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            flake.style.opacity = Math.random();
+            flake.style.transition = `top ${Math.random() * 3 + 2}s linear`;
+            document.body.appendChild(flake);
+
+            setTimeout(() => {
+                flake.style.top = '110vh';
+            }, 100);
+
+            setTimeout(() => {
+                flake.remove();
+            }, 5000);
+        }
+        setInterval(createSnowflake, 200);
+    </script>
+</body>
+</html>

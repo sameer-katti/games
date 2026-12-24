@@ -1,0 +1,115 @@
+:root {
+    --correct: #6aaa64;
+    --present: #c9b458;
+    --absent: #787c7e;
+    --dark-grey: #3a3a3c;
+    --light-grey: #818384;
+    --black: #121213;
+    --white: #ffffff;
+}
+body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    height: 100vh;
+}
+header {
+    border-bottom: 1px solid var(--dark-grey);
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: bold;
+    font-size: 2rem;
+}
+#game-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+#grid {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 5px;
+}
+.row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+}
+.tile {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--dark-grey);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    user-select: none;
+}
+.tile.active {
+    border-color: var(--light-grey);
+}
+.tile.correct { background-color: var(--correct); border-color: var(--correct); }
+.tile.present { background-color: var(--present); border-color: var(--present); }
+.tile.absent { background-color: var(--absent); border-color: var(--absent); }
+
+#keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+}
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+.key {
+    background-color: var(--dark-grey);
+    color: white;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 15px 10px;
+    min-width: 30px;
+    flex: 1;
+    transition: background-color 0.2s;
+}
+.key.wide { flex: 1.5; }
+.key.correct { background-color: var(--correct); }
+.key.present { background-color: var(--present); }
+.key.absent { background-color: var(--absent); }
+
+#message {
+    position: absolute;
+    top: 10%;
+    background-color: white;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: none;
+    z-index: 10;
+}
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}

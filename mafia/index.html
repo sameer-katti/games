@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mafia - Social Deduction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← Back to Hub</a>
+    <div id="game-container">
+        <h1>🏙️ Mafia</h1>
+        
+        <!-- Setup Screen -->
+        <div id="setup-screen">
+            <p>Enter player names (one per line):</p>
+            <textarea id="player-names" placeholder="Alice&#10;Bob&#10;Charlie&#10;David&#10;Eve"></textarea>
+            <div class="setup-controls">
+                <button type="button" id="start-setup">Assign Roles</button>
+            </div>
+        </div>
+
+        <!-- Distribution Screen -->
+        <div id="distribution-screen" class="hidden">
+            <p id="pass-instruction">Pass the device to <strong id="current-player-name">...</strong></p>
+            <button type="button" id="reveal-role-btn">Reveal Role</button>
+            <div id="role-display" class="hidden">
+                <p>Your role is:</p>
+                <h2 id="role-text">...</h2>
+                <p id="role-desc"></p>
+            </div>
+            <button type="button" id="hide-role-btn" class="hidden">I've memorized it</button>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="game-screen" class="hidden">
+            <div id="phase-indicator">
+                <h2 id="phase-title">Day Phase</h2>
+                <p id="phase-desc">Discuss and vote to eliminate a suspect!</p>
+            </div>
+            
+            <div class="player-list-container">
+                <h3>Players</h3>
+                <div id="player-list"></div>
+            </div>
+
+            <div class="game-controls">
+                <button type="button" id="toggle-phase-btn">Enter Night Phase</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
