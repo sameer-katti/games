@@ -15,147 +15,23 @@ const currentTurn = document.getElementById('current-turn');
 const allPlayersCollections = document.getElementById('all-players-collections');
 const statusMsg = document.getElementById('status-msg');
 const winnerAnnouncement = document.getElementById('winner-announcement');
-const winnerNameText = document.getElementById('winner-name');
-
-const CARD_VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-const CARD_SUITS = ['♣', '♥', '♠', '♦'];
-const SUIT_NAMES = { '♣': 'Clubs', '♥': 'Hearts', '♠': 'Spades', '♦': 'Diamonds' };
-const VALUE_MAP = { 'A': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10, 'J': 11, 'Q': 12, 'K': 13 };
-
-let players = [];
-let turnOrder = [];
-let currentPlayerIndex = 0;
-let gameState = 'LOBBY';
-
-function renderAllCollections() {
-    if (!allPlayersCollections) return;
-    allPlayersCollections.innerHTML = '';
-    turnOrder.forEach(player => {
-        const playerDiv = document.createElement('div');
-        playerDiv.className = 'player-collection-container';
-        
-        const label = document.createElement('h3');
-        label.textContent = player.name;
-        playerDiv.appendChild(label);
-
-        const grid = document.createElement('div');
-        grid.className = 'collection-grid';
-        
-        for (let i = 1; i <= 10; i++) {
-            const slot = document.createElement('div');
-            slot.className = 'card-slot' + (player.cards.includes(i) ? ' collected' : '');
-            slot.textContent = i === 1 ? 'A' : i;
-            grid.appendChild(slot);
-        }
-        playerDiv.appendChild(grid);
-        allPlayersCollections.appendChild(playerDiv);
-    });
-}
-
-addPlayerBtn.onclick = () => {
-    const name = nameInput.value.trim();
-    if (name) {
-        players.push({ name: name, roll: null, cards: [], hasWon: false });
-        nameInput.value = '';
-        updateLobby();
-    }
-};
-
-function updateLobby() {
-    lobbyList.innerHTML = '';
-    players.forEach(p => {
-        const div = document.createElement('div');
-        div.className = 'player-item';
-        div.textContent = p.name;
-        lobbyList.appendChild(div);
-    });
-    if (players.length >= 2) {
-        startBtn.classList.remove('hidden');
-    }
-}
-
-startBtn.onclick = () => {
-    gameState = 'DICE';
-    loginScreen.classList.add('hidden');
-    diceScreen.classList.remove('hidden');
-    updateDiceTurnMsg();
-};
-
-function updateDiceTurnMsg() {
-    const currentRollingPlayer = players.find(p => p.roll === null);
-    if (currentRollingPlayer) {
-        diceTurnMsg.textContent = `${currentRollingPlayer.name}: Roll your dice!`;
-    } else {
-        diceTurnMsg.textContent = "All rolls complete!";
-        rollBtn.disabled = true;
-    }
-}
-
-rollBtn.onclick = () => {
-    const currentRollingPlayer = players.find(p => p.roll === null);
-    if (!currentRollingPlayer) return;
-
-    const roll = Math.floor(Math.random() * 6) + 1;
-    currentRollingPlayer.roll = roll;
-
-    const div = document.createElement('div');
-    div.className = 'dice-entry';
-    div.innerHTML = `<span>${currentRollingPlayer.name}</span> <strong style="color: #f1c40f">${roll}</strong>`;
-    diceResults.appendChild(div);
-
-    if (players.every(p => p.roll !== null)) {
-        setTimeout(startGame, 1500);
-    } else {
-        updateDiceTurnMsg();
-    }
-};
-
-function startGame() {
-    const sortedPlayers = [...players].sort((a, b) => b.roll - a.roll);
-    turnOrder = sortedPlayers;
-    currentPlayerIndex = 0;
-    gameState = 'PLAYING';
-    
-    diceScreen.classList.add('hidden');
-    gameScreen.classList.remove('hidden');
-    updateTurn();
-}
-
-function updateTurn() {
-    if (!turnOrder || turnOrder.length === 0) {
-        console.error("turnOrder is not initialized");
-        return;
-    }
-    
-    try {
-        const player = turnOrder[currentPlayerIndex];
-        if (!player) {
-            console.error("Player at index " + currentPlayerIndex + " not found");
-            return;
-        }
-        currentTurn.textContent = `Turn: ${player.name}`;
-        renderAllCollections();
-    } catch (e) {
-        console.error("Error in updateTurn:", e);
-    }
-}
-
-drawBtn.onclick = () => {
-    if (!turnOrder || turnOrder.length === 0) return;
-    const player = turnOrder[currentPlayerIndex];
-    
-    const randomVal = CARD_VALUES[Math.floor(Math.random() * CARD_VALUES.length)];
-    const randomSuit = CARD_SUITS[Math.floor(Math.random() * CARD_SUITS.length)];
-    const valueNum = VALUE_MAP[randomVal];
-    const suitName = SUIT_NAMES[randomSuit];
-    const cardDisplay = `${randomVal} of ${suitName} ${randomSuit}`;
-    
-    const isCollectable = (valueNum >= 1 && valueNum <= 10);
-    const isNew = !player.cards.includes(valueNum);
-
-    if (isCollectable && isNew) {
-        player.cards.push(valueNum);
-        player.cards.sort((a, b) => a - b);
+const winnerNameText = document.getEconst loginScreen = document.getElementById('login-screen');
+const , const diceScreen = document.getElementById('dice-screen');
+UIconst gameScreen = document.getElementById('game-screen')?const nameInput = document.getElementById('player-name')amoconst addPlayerBtn = document.getElementById('add-player 4const startBtn = docume7, '8': 8, '9': 9, '10': 10, 'J': 11, 'Q'const rollBtn = document.getElementById('roll-btn');
+];const drawBtn = document.getElementById('draw-btn')';
+const lobbyList = document.getElementById('lobby-lyerconst diceResults = document.getElementById('dice-resulMLconst diceTurnMsg = document.getEleme  
+    turnOrder.forEachconst currentTurn = document.getEliv = document.createElement(const allPlayersCollections = document.getElementById('all-ntconst statusMsg = document.getElementById('status-msg');
+const winnerAnnouncemenelconst winnerAnnouncement = document.getElementById('winldconst winnerNameText = document.getEconscreateElement('div');
+        grid.const , const diceScreen = document.getElementById('dice-screen');
+UIconst gameScreen =     constUIconst gameScreen = document.getElementById('game-screen')?con =];const drawBtn = document.getElementById('draw-btn')';
+const lobbyList = document.getElementById('lobby-lyerconst diceResults = document.getElementById('dice-resulMLconst diceTurnMsg = document.getEleme  
+    turnOrder.forEachconst currentTurn = document.getEliv = document.createElement(const  const lobbyList = document.getElementById('lobby-lyerc      turnOrder.forEachconst currentTurn = document.getEliv = document.createElement(const allPlayersCollections = document.getElementById('all-ntconsatconst winnerAnnouncemenelconst winnerAnnouncement = document.getElementById('winldconst winnerNameText = document.getEconscreateElement('div');
+        grid.const , const diceScreen = document.getEle l        grid.const , const diceScreen = document.getElementById('dice-screen');
+UIconst gameScreen =     constUIconst gameScreen = document.ge=>UIconst gameScreen =     constUIconst gameScreen = document.getElementById('gareconst lobbyList = document.getElementById('lobby-lyerconst diceResults = document.getElementById('dice-resulMLconst diceTurnMsg = document.getEleme  
+ =     turnOrder.forEachconst currentTurn = document.getEliv = document.createElement(const  const lobbyList = document.getElementById('lobby-lyerc    ur        grid.const , const diceScreen = document.getEle l        grid.const , const diceScreen = document.getElementById('dice-screen');
+UIconst gameScreen =     constUIconst gameScreen = document.ge=>UIconst gameScreen =     constUIconst gameScreen = document.getElementById('gareconst lobbyList = document.getElementById('lobby-lyerconst diceResults = document.getElementById('dice-resulMLconst diceTurnMsg = document.getEleme  
+ =     erUIconst gameScreen =     constUIconst gameScreen = document.ge=>UIconst gameScreen =     constUIconst gameScreen = document.getElementB=  =     turnOrder.forEachconst currentTurn = document.getEliv = document.createElement(const  const lobbyList = document.getElementById('lobby-lyerc    ur        grid.const , const diceScreen = document.getEle l        grid.const , const diceScreen = document.getElementById('dice-screen');
+UIScUIconst gameScreen =     constUIconst gameScreen = document.ge=>UIconst gameScreen =     constUIconst gameScreen = document.getElementById('gareconst lobbyList = document.getElementById('lobby-lyerconst diceResults = document.getElementById('dice-resulMLconst diceTurnMsg = document.getElr. =     erUIconst gameScreen =     constUIconst gameScreen = document.ge=>UIconst gameScreen =     constUIconst gameScreen = document.getElementB=  =     turnOrder.forEachconst currentTurn = document.getEliv = document.createElement(const  const lobbyList = document.getElementById('lobby-lyerRDUIScUIconst gameScreen =     constUIconst gameScreen = document.ge=>UIconst gameScreen =     constUIconst gameScreen = document.getElementById('gareconst lobbyList = document.getElementById('lobby-lyerconst diceResults = document.getElementById('dice-resulMLconst diceTurnMsg = document.getElr. =     erUIconst gameScreen =     constUIconst gameScreen = document.ge=>UIconst gameScreen =     constUIconst gameScreen = document.getElem => a - b);
         
         statusMsg.textContent = `Succeeded! You collected ${cardDisplay}! Keep your turn!`;
         statusMsg.style.color = "#2ecc71";
@@ -176,15 +52,10 @@ drawBtn.onclick = () => {
 
     drawBtn.disabled = true;
     setTimeout(() => {
-        try {
-            currentPlayerIndex = (currentPlayerIndex + 1) % turnOrder.length;
-            updateTurn();
-            statusMsg.textContent = "Pass the device to the next player!";
-            statusMsg.style.color = "#aaa";
-        } catch (e) {
-            console.error("Error passing turn:", e);
-        } finally {
-            drawBtn.disabled = false;
-        }
+        currentPlayerIndex = (currentPlayerIndex + 1) % turnOrder.length;
+        updateTurn();
+        statusMsg.textContent = "Pass the device to the next player!";
+        statusMsg.style.color = "#aaa";
+        drawBtn.disabled = false;
     }, 2000);
 };
