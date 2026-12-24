@@ -1,39 +1,18 @@
 # 🔢 Digit Dash
 
-A fast-paced multiplayer card collection game where the goal is to be the first to collect a set of cards numbered 1 through 9.
+A fast-paced local multiplayer card collection game where the goal is to be the first to collect a set of cards numbered 1 through 9.
 
-## 🚀 How to Run Locally
+## 🚀 How to Play
 
-1. **Navigate to the folder**:
-   ```bash
-   cd digit-dash
-   ```
+Since this is a static site, it uses a "pass-and-play" mechanic.
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start the server**:
-   ```bash
-   npm start
-   ```
-
-4. **Join the game**:
-   - Open `http://localhost:3000` in your browser.
-   - Invite friends to join via `http://YOUR_LOCAL_IP:3000`.
-
-## 🎮 Game Rules
-
-1. **The Goal**: Collect one of each card from **1 to 9**.
-2. **The Start**: All players roll a 6-sided die. The player with the highest roll goes first, followed by the next highest (descending order).
+1. **Join**: Add all player names in the lobby.
+2. **Dice Roll**: Each player takes turns rolling the dice. The player with the highest roll goes first, and the turn order is decided in descending order of rolls.
 3. **The Turn**:
-   - On your turn, you draw a card.
-   - If the card is between **1 and 9** and you don't already have it, you keep it.
-   - If the card is **10, J, Q, K, or A**, or if you already possess that number, your turn ends immediately.
-4. **Winning**: The first person to complete their set of 1-9 wins! The game continues for the remaining players until they also complete their sets.
+   - On your turn, draw a card.
+   - If the card is between **1 and 9** and you don't have it yet, you keep it!
+   - If the card is **10, J, Q, K, or A**, or a duplicate, your turn ends.
+4. **Winning**: The first person to collect all 9 cards wins the game!
 
-## 🛠️ Technical Implementation
-- **Backend**: Node.js with Express and Socket.io for real-time synchronization.
-- **Frontend**: Vanilla JavaScript, HTML, and CSS.
-- **State Management**: The server manages the turn order, the current turn index, and the collections for each player to prevent cheating.
+## 🛠️ Installation (for developers)
+This project is entirely static and can be hosted on GitHub Pages. Just upload the folder to your repository and enable GitHub Pages in the settings.
