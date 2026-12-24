@@ -1,3 +1,4 @@
+// Version 1.0.7 - Final Stability Fix\n
 const loginScreen = document.getElementById('login-screen');
 const diceScreen = document.getElementById('dice-screen');
 const gameScreen = document.getElementById('game-screen');
