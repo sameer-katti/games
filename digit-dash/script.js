@@ -1,4 +1,3 @@
-console.log('Sctipt.js loaded successfully!');\nalert('Game Loaded! If you see this, the script is working.');\n
 const loginScreen = document.getElementById('login-screen');
 const diceScreen = document.getElementById('dice-screen');
 const gameScreen = document.getElementById('game-screen');
@@ -132,8 +131,6 @@ function updateDiceTurnMsg() {
         diceTurnMsg.textContent = "All rolls complete!";
         rollBtn.disabled = true;
     }
-}
-
 
 rollBtn.onclick = () => {
     const currentRollingPlayer = players.find(p => p.roll === null);
@@ -235,3 +232,4 @@ drawBtn.onclick = () => {
     }, 2000);
 };
 
+}
